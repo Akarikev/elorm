@@ -1,16 +1,18 @@
 
 
 import { Suspense } from "react";
-import { ArrowRight, ExternalLink } from "lucide-react";
-import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { Link } from "next-view-transitions";
 import { getCategorizedBlogs } from "@/lib/articles";
 import BlogList from "@/components/blog-list";
-import { Button } from "@/components/ui/button";
-import { MarqueeDemo } from "@/components/marquee-component";
+import { featuredContent } from "@/lib/content";
+import { ProjectListItem } from "@/components/project-list-item";
 
 export default async function Home() {
   const blogs = await getCategorizedBlogs();
+  const selectedWorks = featuredContent.filter((project) =>
+    ["elorm/ui", "CineMatch", "TinyFolio", "Bonsai"].includes(project.contentName)
+  );
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-foreground selection:text-background">
@@ -64,7 +66,12 @@ export default async function Home() {
         {/* Selected Projects - Minimal List */}
         <section className="py-20 border-t border-border/40">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-            <h2 className="font-serif text-4xl md:text-5xl">Selected Works</h2>
+            <div className="space-y-2">
+              <h2 className="font-serif text-4xl md:text-5xl">Selected Works</h2>
+              <p className="text-muted-foreground text-base md:text-lg">
+                Some works I am proud of.
+              </p>
+            </div>
             <Link
               href="/projects"
               className="group flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
@@ -74,8 +81,10 @@ export default async function Home() {
             </Link>
           </div>
 
-          <div className="mt-12">
-             <MarqueeDemo /> 
+          <div className="mt-8 flex flex-col gap-1">
+             {selectedWorks.map((project) => (
+              <ProjectListItem key={project.id} {...project} />
+             ))}
           </div>
         </section>
 
@@ -122,8 +131,4 @@ export default async function Home() {
       </main>
     </div>
   );
-}
-
-function BlogListPreview() {
-    return <div>Blog List Placeholder</div>
 }
