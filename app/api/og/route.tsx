@@ -1,204 +1,55 @@
 import { ImageResponse } from "next/og";
-import { NextRequest } from "next/server";
 
+export const runtime = "edge";
 
-
-export async function GET(request: NextRequest) {
-  try {
-    const { searchParams } = new URL(request.url);
-
-    // Get parameters from URL
-    const title = searchParams.get("title") || "elorm.tsx";
-    const description =
-      searchParams.get("description") || "super creative software engineer";
-    const type = searchParams.get("type") || "default"; // default, blog, project, etc.
-
-    // Define color schemes for different types
-    const colorSchemes = {
-      default: {
-        bg: "linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)",
-        primary: "#22c55e",
-        secondary: "#16a34a",
-        text: "#166534",
-      },
-      blog: {
-        bg: "linear-gradient(135deg, #fff7ed 0%, #fed7aa 100%)",
-        primary: "#f97316",
-        secondary: "#ea580c",
-        text: "#9a3412",
-      },
-      project: {
-        bg: "linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)",
-        primary: "#3b82f6",
-        secondary: "#2563eb",
-        text: "#1e40af",
-      },
-      about: {
-        bg: "linear-gradient(135deg, #faf5ff 0%, #e9d5ff 100%)",
-        primary: "#a855f7",
-        secondary: "#9333ea",
-        text: "#7c3aed",
-      },
-    };
-
-    const colors =
-      colorSchemes[type as keyof typeof colorSchemes] || colorSchemes.default;
-
-    return new ImageResponse(
-      (
+export async function GET() {
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          background: "linear-gradient(135deg, #f7f2e8 0%, #efe6d4 45%, #e8dcc8 75%, #ddd0bc 100%)",
+          position: "relative",
+        }}
+      >
         <div
           style={{
-            height: "100%",
-            width: "100%",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            background: colors.bg,
-            padding: "80px",
-            fontFamily: "Inter",
+            position: "absolute",
+            inset: 0,
+            background:
+              "radial-gradient(circle at 72% 28%, rgba(255,220,180,0.35) 0%, transparent 55%), radial-gradient(circle at 18% 78%, rgba(180,200,220,0.18) 0%, transparent 45%)",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            opacity: 0.35,
+            backgroundImage:
+              "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E\")",
+            backgroundSize: "180px 180px",
+          }}
+        />
+        <div
+          style={{
+            fontSize: 96,
+            fontWeight: 500,
+            color: "rgba(34, 34, 34, 0.92)",
+            letterSpacing: "-0.02em",
+            textTransform: "lowercase",
           }}
         >
-          {/* Brand Tag */}
-          <div
-            style={{
-              position: "absolute",
-              top: "60px",
-              left: "80px",
-              display: "flex",
-              alignItems: "center",
-            }}
-          >
-            <div
-              style={{
-                background: colors.primary,
-                color: "white",
-                padding: "12px 24px",
-                borderRadius: "8px",
-                transform: "rotate(-1deg)",
-                fontSize: "28px",
-                fontWeight: "700",
-                border: `3px solid ${colors.secondary}`,
-                boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
-              }}
-            >
-              elorm.tsx
-            </div>
-          </div>
-
-          {/* Main Content */}
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              textAlign: "center",
-              maxWidth: "800px",
-            }}
-          >
-            {/* Title */}
-            <h1
-              style={{
-                fontSize: "72px",
-                fontWeight: "800",
-                lineHeight: "1.1",
-                color: "#1f2937",
-                marginBottom: "24px",
-                textAlign: "center",
-              }}
-            >
-              {title}
-            </h1>
-
-            {/* Description */}
-            <p
-              style={{
-                fontSize: "32px",
-                color: "#6b7280",
-                lineHeight: "1.4",
-                textAlign: "center",
-                maxWidth: "700px",
-              }}
-            >
-              {description}
-            </p>
-
-            {/* Decorative elements */}
-            <div
-              style={{
-                display: "flex",
-                gap: "16px",
-                marginTop: "40px",
-                alignItems: "center",
-              }}
-            >
-              <div
-                style={{
-                  width: "12px",
-                  height: "12px",
-                  borderRadius: "50%",
-                  background: colors.primary,
-                }}
-              />
-              <div
-                style={{
-                  width: "8px",
-                  height: "8px",
-                  borderRadius: "50%",
-                  background: colors.secondary,
-                }}
-              />
-              <div
-                style={{
-                  width: "16px",
-                  height: "16px",
-                  borderRadius: "50%",
-                  background: colors.text,
-                }}
-              />
-            </div>
-          </div>
-
-          {/* Footer */}
-          <div
-            style={{
-              position: "absolute",
-              bottom: "60px",
-              right: "80px",
-              display: "flex",
-              alignItems: "center",
-              gap: "12px",
-            }}
-          >
-            <div
-              style={{
-                fontSize: "24px",
-                color: colors.text,
-                fontWeight: "600",
-              }}
-            >
-              elorm.xyz
-            </div>
-            <div
-              style={{
-                width: "6px",
-                height: "6px",
-                borderRadius: "50%",
-                background: colors.primary,
-              }}
-            />
-          </div>
+          elorm.tsx
         </div>
-      ),
-      {
-        width: 1200,
-        height: 630,
-      }
-    );
-  } catch (e: any) {
-    console.error("Error generating OG image:", e.message);
-    return new Response("Failed to generate image", {
-      status: 500,
-    });
-  }
+      </div>
+    ),
+    {
+      width: 1200,
+      height: 630,
+    }
+  );
 }

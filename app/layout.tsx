@@ -1,29 +1,9 @@
 import type { Metadata } from "next";
 import { ViewTransitions } from "next-view-transitions";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
 import { cn } from "@/lib/utils";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
-import { GitHubLogoIcon, TwitterLogoIcon } from "@radix-ui/react-icons";
-import { Link } from "next-view-transitions";
+import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/ui/theme-provider";
-import Image from "next/image";
-import { Badge } from "@/components/ui/badge";
-import ElormAi from "@/components/elorm-ai";
-import {
-  Heart,
-  MapPin,
-  Coffee,
-  IceCream,
-  Sparkles,
-  Leaf,
-  ExternalLink,
-} from "lucide-react";
-// Compute the current year at runtime. Using a constant here ensures
-// that the copyright automatically updates each year without manual
-// intervention. This avoids hard‑coding a specific year in the footer.
-const currentYear = new Date().getFullYear();
-
 
 const geistSans = Geist({
   subsets: ["latin"],
@@ -35,20 +15,14 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
 });
 
-const instrumentSerif = Instrument_Serif({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-instrument",
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL("https://elorm.xyz"),
   title: {
-    default: "elorm.tsx - Creative Software Engineer",
+    default: "elorm.tsx",
     template: "%s | elorm.tsx",
   },
   description:
-    "elorm - Creative Software Engineer, it feels good when the code works! 😭",
+    "elorm - it feels good when the code works! 😭",
 
   icons: {
     icon: "/favicon.ico",
@@ -90,23 +64,23 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://elorm.xyz",
-    title: "elorm.tsx - Creative Software Engineer",
-    description:
-      "elorm - Creative Software Engineer, it feels good when the code works! 😭",
-    siteName: "elorm",
+    title: "elorm.tsx",
+    description: "elorm - it feels good when the code works! 😭",
+    siteName: "elorm.tsx",
     images: [
       {
-        url: "/og-image.png", 
-        alt: "elorm - Creative Software Engineer",
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "elorm.tsx",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "elorm.tsx - Creative Software Engineer",
-    description:
-      "elorm - Creative Software Engineer, it feels good when the code works! 😭",
+    title: "elorm.tsx",
+    description: "elorm - it feels good when the code works! 😭",
     creator: "@elorm_elom",
     site: "@elorm_elom",
     images: ["/og-image.png"],
@@ -167,8 +141,7 @@ export default function RootLayout({
       "AI Solutions",
       "Machine Learning",
     ],
-    description:
-      "Creative Software Engineer, it feels good when the code works! 😭",
+    description: "elorm - it feels good when the code works! 😭",
   };
 
   return (
@@ -182,64 +155,19 @@ export default function RootLayout({
         </head>
         <body
           className={cn(
-            "min-h-screen bg-background font-sans antialiased",
+            "min-h-screen bg-background font-sans antialiased grainy",
             geistSans.variable,
-            geistMono.variable,
-            instrumentSerif.variable
+            geistMono.variable
           )}
         >
           <ThemeProvider
             attribute="class"
             defaultTheme="system"
             enableSystem
+            enableColorScheme
             disableTransitionOnChange
           >
-            <Navbar />
             {children}
-            <ElormAi />
-
-            {/* Minimal Footer */}
-            <footer className="border-t border-border/40 mt-20 bg-background">
-              <div className="container mx-auto px-6 md:px-32 lg:px-40 py-16">
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 text-sm">
-                  
-                  <div className="space-y-2">
-                    <span className="font-serif text-xl font-medium tracking-tight">elorm.tsx</span>
-                    <p className="text-muted-foreground flex items-center gap-1">
-                      © {currentYear} • Built with <Heart className="h-3 w-3 text-red-500 fill-current" /> in Ghana
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap gap-8 text-muted-foreground">
-                    <Link href="/about" className="hover:text-foreground transition-colors">About</Link>
-                    <Link href="/projects" className="hover:text-foreground transition-colors">Projects</Link>
-                    <Link href="/blog" className="hover:text-foreground transition-colors">Writing</Link>
-                    <Link href="mailto:princeelorm17@gmail.com" className="hover:text-foreground transition-colors">Contact</Link>
-                  </div>
-
-                  <div className="flex items-center gap-4">
-                     <Link
-                        href="https://github.com/Akarikev"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-muted-foreground hover:text-foreground transition-colors"
-                      >
-                        <GitHubLogoIcon className="h-5 w-5" />
-                        <span className="sr-only">GitHub</span>
-                      </Link>
-                      <Link
-                        href="https://twitter.com/elorm_elom"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-muted-foreground hover:text-foreground transition-colors"
-                      >
-                        <TwitterLogoIcon className="h-5 w-5" />
-                        <span className="sr-only">Twitter</span>
-                      </Link>
-                  </div>
-                </div>
-              </div>
-            </footer>
           </ThemeProvider>
         </body>
       </html>
