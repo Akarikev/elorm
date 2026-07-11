@@ -82,9 +82,6 @@
   .body-copy strong {
     @apply text-foreground font-medium;
   }
-  .body-copy em {
-    @apply text-foreground italic;
-  }
   .site-container {
     position: relative;
     width: 100%;

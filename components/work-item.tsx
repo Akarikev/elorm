@@ -2,22 +2,11 @@ import type { ReactNode } from "react";
 import type { WorkItem } from "@/lib/work";
 
 const descriptionOverrides: Partial<Record<number, ReactNode>> = {
-  1: (
-    <>
-      A gallery for <em>sharing and discovering loops</em>.
-    </>
-  ),
   2: (
     <>
-      A <em>practical directory</em> of <strong>copy-paste AI prompts</strong> for{" "}
+      A practical directory of <strong>copy-paste AI prompts</strong> for{" "}
       <strong>coding agents</strong>, <strong>engineering workflows</strong>,
-      and tools that help you <em>ship faster</em>.
-    </>
-  ),
-  3: (
-    <>
-      A Linux tray app to see <em>every dev server running on localhost</em> — open
-      URLs, inspect process stats, and kill servers safely.
+      and tools that help you ship faster.
     </>
   ),
 };

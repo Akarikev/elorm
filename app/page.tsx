@@ -34,7 +34,7 @@ export default async function Home() {
           <div className="body-copy space-y-2">
             <p>
               I&apos;m a <strong>software engineer</strong> from{" "}
-              <strong>Ghana</strong>, <em>currently building</em>{" "}
+              <strong>Ghana</strong>, currently building{" "}
               <strong>enterprise-grade AI solutions for African languages</strong>{" "}
               at{" "}
               <a
@@ -49,16 +49,16 @@ export default async function Home() {
             </p>
             <p>
               I build{" "}
-              <strong>accessible, pixel-perfect web experiences</strong> and enjoy{" "}
-              <em>spinning up side projects to scratch oddly specific itches</em>.
+              <strong>accessible, pixel-perfect web experiences</strong> and enjoy
+              spinning up side projects to scratch oddly specific itches.
             </p>
             <p>
-              My journey has been defined by <em>curiosity</em>:{" "}
+              My journey has been defined by curiosity:{" "}
               <strong>UI/UX design</strong>, <strong>music production</strong>,
-              and <em>anything that looks cool enough to figure out</em>.
+              and anything that looks cool enough to figure out.
             </p>
             <p className="text-foreground">
-              If you want to <em>talk shop or collaborate</em>,{" "}
+              If you want to talk shop or collaborate,{" "}
               <strong>reach out</strong>.
             </p>
           </div>
@@ -68,7 +68,7 @@ export default async function Home() {
           <div className="space-y-1 mb-5">
             <SectionHeading icon={sectionIcons.work}>Selected Work</SectionHeading>
             <p className="body-copy text-foreground/75">
-              A few <em>side projects and experiments</em> you can check out.
+              A few side projects and experiments you can check out.
             </p>
           </div>
 
