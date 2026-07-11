@@ -79,6 +79,9 @@
   .body-copy {
     @apply text-[0.9375rem] leading-snug tracking-normal text-foreground/80;
   }
+  .body-copy strong {
+    @apply text-foreground font-medium;
+  }
   .site-container {
     position: relative;
     width: 100%;

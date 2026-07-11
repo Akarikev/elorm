@@ -1,9 +1,21 @@
+import type { ReactNode } from "react";
 import type { WorkItem } from "@/lib/work";
+
+const descriptionOverrides: Partial<Record<number, ReactNode>> = {
+  2: (
+    <>
+      A practical directory of <strong>copy-paste AI prompts</strong> for{" "}
+      <strong>coding agents</strong>, <strong>engineering workflows</strong>,
+      and tools that help you ship faster.
+    </>
+  ),
+};
 
 const accessMailto = (name: string) =>
   `mailto:princeelorm17@gmail.com?subject=${encodeURIComponent(`Access request for ${name}`)}&body=${encodeURIComponent(`Hi Elorm,\n\nI'd like to request access to ${name}.\n\nThanks!`)}`;
 
 export function WorkItem({
+  id,
   name,
   url,
   description,
@@ -38,7 +50,9 @@ export function WorkItem({
           </span>
         )}
       </div>
-      <p className="body-copy text-foreground/70">{description}</p>
+      <p className="body-copy text-foreground/70">
+        {descriptionOverrides[id] ?? description}
+      </p>
     </article>
   );
 }
