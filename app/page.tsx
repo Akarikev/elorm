@@ -33,28 +33,33 @@ export default async function Home() {
 
           <div className="body-copy space-y-2">
             <p>
-              I&apos;m a software engineer from Ghana, currently building
-              enterprise-grade AI solutions for African languages at{" "}
+              I&apos;m a <strong>software engineer</strong> from{" "}
+              <strong>Ghana</strong>, currently building{" "}
+              <strong>enterprise-grade AI solutions for African languages</strong>{" "}
+              at{" "}
               <a
                 href="https://africanlanguageslab.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-foreground underline underline-offset-4 decoration-foreground/40 hover:decoration-foreground transition-colors"
+                className="text-foreground font-medium underline underline-offset-4 decoration-foreground/40 hover:decoration-foreground transition-colors"
               >
                 All Labs
               </a>
               .
             </p>
             <p>
-              I build accessible, pixel-perfect web experiences and enjoy
+              I build{" "}
+              <strong>accessible, pixel-perfect web experiences</strong> and enjoy
               spinning up side projects to scratch oddly specific itches.
             </p>
             <p>
-              My journey has been defined by curiosity: UI/UX design, music
-              production, and anything that looks cool enough to figure out.
+              My journey has been defined by curiosity:{" "}
+              <strong>UI/UX design</strong>, <strong>music production</strong>,
+              and anything that looks cool enough to figure out.
             </p>
             <p className="text-foreground">
-              If you want to talk shop or collaborate, reach out.
+              If you want to talk shop or collaborate,{" "}
+              <strong>reach out</strong>.
             </p>
           </div>
         </section>
