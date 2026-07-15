@@ -77,31 +77,16 @@
     text-transform: lowercase;
   }
   .body-copy {
-    @apply text-[0.9375rem] leading-snug tracking-normal text-foreground/80;
+    @apply text-[0.9375rem] leading-relaxed tracking-normal text-foreground/80;
   }
   .body-copy strong {
     @apply text-foreground font-medium;
   }
   .site-container {
     position: relative;
-    width: 100%;
-    max-width: 760px;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-  @media (min-width: 400px) {
-    .site-container {
-      width: 85%;
-      padding-left: 0;
-      padding-right: 0;
-    }
-  }
-  @media (min-width: 550px) {
-    .site-container {
-      width: 80%;
-    }
+    width: min(100%, 38rem);
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 1.5rem);
   }
   .grainy {
     position: relative;

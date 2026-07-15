@@ -17,7 +17,7 @@ export default async function Home() {
 
   return (
     <div className="min-h-screen text-foreground">
-      <main className="site-container py-8 md:py-10">
+      <main className="site-container py-10 md:py-16 lg:py-20">
         <section id="top" className="space-y-3 mb-10 md:mb-12">
           <h1 className="flex items-center gap-2 text-xl md:text-2xl font-medium">
             <span>Hi, I&apos;m Elorm</span>
