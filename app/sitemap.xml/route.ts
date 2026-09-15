@@ -13,6 +13,12 @@ export async function GET() {
       changeFrequency: "weekly",
       priority: 1,
     },
+    {
+      url: `${baseUrl}/wall`,
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.7,
+    },
   ];
 
   const blogPages = blogs.map((blog) => ({

@@ -30,6 +30,9 @@ yarn-error.log*
 
 .env
 
+# wall guestbook (local visitor marks)
+/data/wall.local.json
+
 # vercel
 .vercel
 

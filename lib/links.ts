@@ -13,6 +13,7 @@ export const siteLinks: SiteLink[] = [
     external: true,
   },
   { label: "Email", href: "mailto:princeelorm17@gmail.com", external: true },
+  { label: "Wall", href: "/wall" },
   { label: "Candies", href: "/candies" },
   { label: "Roast Me", href: "/roaastme" },
   { label: "Music", href: "https://music.elorm.xyz", external: true },
