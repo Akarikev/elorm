@@ -53,6 +53,15 @@ export const allWork: WorkItem[] = [
     isLive: true,
   },
   {
+    id: 17,
+    name: "Ochre",
+    url: "https://ochrelang.org",
+    description:
+      "A statically typed, general-purpose programming language written in Rust with zero null crashes, colorless concurrency, and Cranelift native AOT compilation.",
+    category: "Developer Tools",
+    isLive: true,
+  },
+  {
     id: 5,
     name: "elorm/ui",
     url: "https://ui.elorm.xyz/",
@@ -77,6 +86,15 @@ export const allWork: WorkItem[] = [
     description:
       "A custom React hook designed to monitor the online status of a user's device.",
     category: "Developer Tools",
+    isLive: true,
+  },
+  {
+    id: 18,
+    name: "Nib",
+    url: "https://nib.elorm.xyz",
+    description:
+      "A cozy browser-based idle and simulation game where you code small virtual projects and adopt a desk cat.",
+    category: "Web Applications",
     isLive: true,
   },
   {
